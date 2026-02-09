@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+{% csrf_token %}
+<div class="app-layout">
+    
+    <aside class="sidebar glass">
+        <div class="logo">
+            <i class="fa-solid fa-music"></i> Rohit<span class="accent">Stream</span>
+        </div>
+        
+        <!-- <nav>
+            <ul>
+                <li class="active"><a href="#"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+                <li><a href="#"><i class="fa-solid fa-book"></i> Library</a></li>
+            </ul>
+        </nav> -->
+
+        <div class="library-section">
+            <h3>LIKED SONGS</h3>
+            <ul class="song-list-mini" id="liked-list">
+                </ul>
+        </div>
+
+        <div class="library-section">
+            <h3>HISTORY</h3>
+            <ul class="song-list-mini" id="history-list">
+                </ul>
+        </div>
+        
+        <div class="user-profile">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <span>{{ user_name }}</span>
+            <a href="{% url 'logout' %}" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i></a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-nav">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="What do you want to listen to?">
+                <div class="search-results-dropdown" id="search-results">
+                    </div>
+            </div>
+        </header>
+
+        <div class="content-scroll">
+            <h2 class="section-title">Recently Played</h2>
+            <div class="card-grid" id="main-history-grid">
+                </div>
+
+            <h2 class="section-title" style="margin-top:30px;">Your Favorites</h2>
+            <div class="card-grid" id="main-liked-grid">
+                </div>
+        </div>
+    </main>
+
+    <footer class="player-bar glass">
+        <div class="player-left">
+            <img src="" alt="" id="current-thumb" class="hidden">
+            <div class="track-info">
+                <h4 id="current-title">Not Playing</h4>
+                <p id="current-artist">Select a song</p>
+            </div>
+            <button id="like-btn" class="icon-btn"><i class="fa-regular fa-heart"></i></button>
+        </div>
+
+        <div class="player-center">
+            <div class="controls">
+                <button class="icon-btn sm" id="shuffle-btn"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="icon-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-btn-circle" id="play-pause-btn"><i class="fa-solid fa-play"></i></button>
+                <button class="icon-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="icon-btn sm" id="repeat-btn"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="progress-container">
+                <span id="curr-time">0:00</span>
+                <div class="progress-bar-wrapper" id="seek-container">
+                    <div class="progress-bar" id="seek-bar"></div>
+                </div>
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <i class="fa-solid fa-volume-high"></i>
+            <input type="range" min="0" max="1" step="0.1" value="1" id="volume-slider">
+        </div>
+        
+        <audio id="audio-player"></audio>
+    </footer>
+    
+    <div class="loader-overlay hidden" id="global-loader">
+        <div class="spinner"></div>
+        <p>Loading Stream...</p>
+    </div>
+</div>
+{% endblock %}

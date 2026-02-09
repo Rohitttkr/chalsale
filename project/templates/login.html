@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="login-container">
+    <div class="login-box glass">
+        <h1>Muse<span class="accent">Stream</span></h1>
+        <p>Your Production Music Hub</p>
+        
+        <form method="POST" class="login-form">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="hint">
+                <small>Required for Session (Any name works)</small>
+            </div>
+            
+            <button type="submit" class="btn-primary">Enter App</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
